@@ -2,6 +2,7 @@
 // код тоже написан мной по большей части на основе предыдущего, нейронка помогала только корректировать и исправлять ошибки
 
 import { useState } from 'react'
+import './App.css'
 
 export default function App() {
   //делаем для лайк - дизлайк
@@ -37,13 +38,36 @@ if (buttonName === "like") {
       }
     }
   } 
+const style_text = {
+  fontFamily: 'Helvetica',
+  textTransform: 'uppercase',
+  color: 'white'
 
+}
+const style_info = {
+color: 'gray',
+fontStyle: 'italic',
+textTransform: 'lowercase',
+fontFamily : 'Helvetica'
+}
+const style_button_like = {
+    borderRadius: '5px',
+    color: 'white',
+    backgroundColor: 'green'
+  }
+  
+  const style_button_dislike = {
+    borderRadius: '5px',
+    color: 'white',
+    backgroundColor: 'red'
+  }
   return (
-    //выполненно без стилей и классов как и просили, хоть это и выглядит, максимально... ну не похоже на карточку
+    //выполненно без стилей и классов как и просили, хоть это и выглядит, максимально... ну чуть чуть стало похоже да
+    
     <div>
-      <h2>{name}</h2>
-      <p>{year}</p>
-      <p>{genre}</p>
+      <h2 style={style_text}>{name}</h2>
+      <p style={style_info}>{year}</p>
+      <p style={style_info}>{genre}</p>
       
       <div>
         <p>Нравится: {countlike}</p>
@@ -51,8 +75,8 @@ if (buttonName === "like") {
       </div>
 
       <div>
-        <button name="like" onClick={like_dislike}>Нравится</button>
-        <button name="dislike" onClick={like_dislike}>Не нравится</button>
+        <button name="like" onClick={like_dislike} style={style_button_like} className='actionButton'>Нравится</button>
+        <button name="dislike" onClick={like_dislike} style={style_button_dislike} className='actionButton'>Не нравится</button>
       </div>
     </div>
   )
