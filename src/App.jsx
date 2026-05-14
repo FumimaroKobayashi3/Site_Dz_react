@@ -13,7 +13,13 @@ export default function App() {
   let genre = "Научная фантастика"
   let year = 1968
  
-  
+  function like_dislike(){
+    return(
+     <div>
+      
+     </div> 
+    )
+  }
 
-  
+
 }
