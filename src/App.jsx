@@ -14,17 +14,25 @@ export default function App(){
         let sDisLike = (ButtonDisLike(0) ? SetButtonDisLike(1) && SetButtonlike(0) : SetButtonDislike(0) && SetButtonLike(0))
     function popup(){
         (<button onClick={sLike}>
-
+            retutn(
+                
+            )
         </button>)
     }
     return(
-        <div style={{ display: 'flex', flexDirection: 'row', gap: '16px' }}>
+        <div style={{
+        display: 'flex',
+        flexDirection: "column",
+        width: 'fit-content',
+        padding: '24px',
+        border: '1px solid black'
+      }}>
             <h2>{movieName}</h2>
             <p>{movieYear}</p>
             <p>{CreatorName}</p>
             <div>
-                <button onClick={sLike}>Лайк</button>
-                <button onClick={sDisLike}>Дизлайк</button>
+                <button onClick={Like_dislike('like')} style={{ color: ButtonLike === 1 ? 'green' : 'grey' }}>Лайк</button>
+                <button onClick={Like_dislike('dislike')} style={{ color: ButtonDislike === 1 ? 'red' : 'grey' }}>Дизлайк</button>
             </div>
         </div>
     )
