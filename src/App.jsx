@@ -5,7 +5,6 @@ import './App.css'
 export default function App() {
     let [ButtonLike, SetButtonLike] = useState(0)
     let [ButtonDislike, SetButtonDislike] = useState(0)
-    let [ButtonPopUp, PopUp] = useState(null)
     let movieName = "Космическая одиссея 2001"
     let movieYear = "1968"
     let CreatorName = "Стэнли Кубрик"
@@ -43,15 +42,15 @@ export default function App() {
         }
     }
 
-    function popup(tip) {
-        if (tip === "like"){
-            PopUp === "True"
-            return 
-            <div style={{position: 'fixed',  bottom: '20px', right: '20px', backgroundColor: 'lightgreen', color: 'white'}}> 
-            Вы лайкнули: <strong>{movieName}</strong>
-            </div>
-            
-        } else{
+    function popup() {
+        //здесь прогонял через нейронку но не сильно просто чтобы понять как сделать эту часть с попапом
+        if (ButtonLike === 1) {
+            return (
+                <div style={{ position: 'fixed', bottom: '20px', right: '20px', backgroundColor: 'lightgreen', color: 'black', padding: '10px', border: '1px solid green' }}> 
+                    Вы лайкнули: <strong>{movieName}</strong>
+                </div>
+            )
+        } else {
             return null
         }
     }
@@ -73,6 +72,7 @@ export default function App() {
                 {rate("Like")}
                 {rate("Dislike")}
             </div>
+            {popup()}
         </div>
     )
 }
