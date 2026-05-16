@@ -29,10 +29,10 @@ export default function App() {
     function rate(tip) {
         if (tip === "Like") {
             // Для этой функции я впервые попробовал тернарный оператор чтобы разобрать как работает условный рендеринг
-            return <button onClick={like} style={{ backgroundColor: ButtonLike ? 'green' : 'gray', cursor: 'pointer' }}>Лайк {SetButtonLike}</button>
+            return <button onClick={like} style={{ backgroundColor: ButtonLike ? 'green' : 'gray', cursor: 'pointer' }}>Лайк</button>
         } else if (tip === "Dislike") { 
             
-            return <button onClick={Dislike} style={{ backgroundColor: ButtonDislike ? 'red' : 'gray', cursor: 'pointer' }}>Дизлайк{SetButtonDislike}</button>
+            return <button onClick={Dislike} style={{ backgroundColor: ButtonDislike ? 'red' : 'gray', cursor: 'pointer' }}>Дизлайк</button>
         }
     }
 
@@ -52,6 +52,8 @@ export default function App() {
             <p>{movieYear}</p>
             <p>{CreatorName}</p>
             <div>
+                <p>Нравится: {SetButtonLike}</p>
+                <p>Не Нравится: {SetButtonDisLike}</p>
                 {rate("Like")}
                 {rate("Dislike")}
             </div>
