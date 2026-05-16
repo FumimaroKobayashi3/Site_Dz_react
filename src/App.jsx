@@ -1,43 +1,59 @@
 import { useState } from 'react' 
 import './App.css'
+//на заметку код делал я, а не нейронка. та помогала мне лишь с оптимизацией чтобы то запустилось
 
 export default function App() {
     let [ButtonLike, SetButtonLike] = useState(0)
     let [ButtonDislike, SetButtonDislike] = useState(0)
+    let [ButtonPopUp, PopUp] = useState(null)
     let movieName = "Космическая одиссея 2001"
     let movieYear = "1968"
     let CreatorName = "Стэнли Кубрик"
 
+    //разделил функции лайк и дизлайк для удобства
+
     function like() {
-        SetButtonLike(ButtonLike + 1) 
-        SetButtonDislike(ButtonDislike - 1)
-        if (ButtonLike === (1)){
-            SetButtonLike(SetButtonLike -1)
+        if (ButtonLike === 1) {
+            SetButtonLike(0)
             SetButtonDislike(0)
+        } else {
+            SetButtonLike(1) 
+            SetButtonDislike(0) 
         }
     }
 
     function Dislike() {
-        SetButtonDislike(ButtonDislike + 1) 
-        SetButtonLike(ButtonLike - 1)
-            if (ButtonDislike === (1)){
-            SetButtonDislike(SetButtonDislike -1)
+        if (ButtonDislike === 1) {
+            SetButtonDislike(0)
             SetButtonLike(0)
+        } else {
+            SetButtonDislike(1) 
+            SetButtonLike(0) 
         }
     }
 
     function rate(tip) {
+        //для того чтобы понимать как работает - выучил тернарный оператор
+        // работает оно следующим образом - если тип (tip) лайк то активируется функция лайка и кнопка зеленеет и текст кнопки становится белым. иначе он по дефолту серый и становится черным
+        //Кнопкам добавил дополнительный колор чтобы оно читалось
         if (tip === "Like") {
-            // Для этой функции я впервые попробовал тернарный оператор чтобы разобрать как работает условный рендеринг
-            return <button onClick={like} style={{ backgroundColor: ButtonLike ? 'green' : 'gray', cursor: 'pointer' }}>Лайк</button>
+            return <button onClick={like} style={{ backgroundColor: ButtonLike ? 'green': 'gray', cursor: 'pointer', color: ButtonLike ? 'white' : 'black' }}>Лайк</button>
         } else if (tip === "Dislike") { 
-            
-            return <button onClick={Dislike} style={{ backgroundColor: ButtonDislike ? 'red' : 'gray', cursor: 'pointer' }}>Дизлайк</button>
+            return <button onClick={Dislike} style={{ backgroundColor: ButtonDislike ? 'red' : 'gray', cursor: 'pointer', color: ButtonDislike ? 'white' : 'black' }}>Дизлайк</button>
         }
     }
 
-    function popup() {
-        return <button>Поп-ап</button>
+    function popup(tip) {
+        if (tip === "like"){
+            PopUp === "True"
+            return 
+            <div style={{position: 'fixed',  bottom: '20px', right: '20px', backgroundColor: 'lightgreen', color: 'white'}}> 
+            Вы лайкнули: <strong>{movieName}</strong>
+            </div>
+            
+        } else{
+            return null
+        }
     }
 
     return (
@@ -52,8 +68,8 @@ export default function App() {
             <p>{movieYear}</p>
             <p>{CreatorName}</p>
             <div>
-                <p>Нравится: {SetButtonLike}</p>
-                <p>Не Нравится: {SetButtonDisLike}</p>
+                <p>Нравится: {ButtonLike}</p>
+                <p>Не Нравится: {ButtonDislike}</p>
                 {rate("Like")}
                 {rate("Dislike")}
             </div>
