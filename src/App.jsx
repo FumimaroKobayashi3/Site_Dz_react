@@ -43,7 +43,7 @@ export default function App() {
     }
 
     function popup() {
-        //здесь прогонял через нейронку но не сильно просто чтобы понять как сделать эту часть с попапом
+        //здесь прогонял через нейронку но не сильно просто чтобы понять как сделать эту часть с попапом ибо не особо понимал как тут сделать
         if (ButtonLike === 1) {
             return (
                 <div style={{ position: 'fixed', bottom: '20px', right: '20px', backgroundColor: 'lightgreen', color: 'black', padding: '10px', border: '1px solid green' }}> 
