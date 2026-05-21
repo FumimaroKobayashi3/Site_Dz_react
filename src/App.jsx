@@ -1,50 +1,39 @@
 import { useState } from 'react' 
 import './App.css'
-//на заметку код делал я, а не нейронка. та помогала мне лишь с оптимизацией чтобы то запустилось
 
 export default function App() {
-    let [ButtonLike, SetButtonLike] = useState(0)
-    let [ButtonDislike, SetButtonDislike] = useState(0)
+    const [buttonLike, setButtonLike] = useState(false)
+    const [buttonDislike, setButtonDislike] = useState(false)
+    //cюда можно вставить любое число чтобы оно работало и не сбоило. в остальном ничего не должно сломаться
+    let initialLikes = 10 
+    let initialDislikes = 2
+    let likesCount = initialLikes + (buttonLike ? 1 : 0)
+    let dislikesCount = initialDislikes + (buttonDislike ? 1 : 0)
+
     let movieName = "Космическая одиссея 2001"
     let movieYear = "1968"
-    let CreatorName = "Стэнли Кубрик"
+    let creatorName = "Стэнли Кубрик"
 
-    //разделил функции лайк и дизлайк для удобства
-
-    function like() {
-        if (ButtonLike === 1) {
-            SetButtonLike(0)
-            SetButtonDislike(0)
+function like() {
+        if (buttonLike) {
+            setButtonLike(false) // Если лайк уже стоит - убираем
         } else {
-            SetButtonLike(1) 
-            SetButtonDislike(0) 
+            setButtonLike(true)  // Ставим лайк
+            setButtonDislike(false) // И сразу убираем дизлайк (даже если его не было, ничего не сломается)
         }
     }
 
-    function Dislike() {
-        if (ButtonDislike === 1) {
-            SetButtonDislike(0)
-            SetButtonLike(0)
+    function dislike() {
+        if (buttonDislike) {
+            setButtonDislike(false) // Если дизлайк уже стоит - убираем
         } else {
-            SetButtonDislike(1) 
-            SetButtonLike(0) 
-        }
-    }
-
-    function rate(tip) {
-        //для того чтобы понимать как работает - выучил тернарный оператор
-        // работает оно следующим образом - если тип (tip) лайк то активируется функция лайка и кнопка зеленеет и текст кнопки становится белым. иначе он по дефолту серый и становится черным
-        //Кнопкам добавил дополнительный колор чтобы оно читалось
-        if (tip === "Like") {
-            return <button onClick={like} style={{ backgroundColor: ButtonLike ? 'green': 'gray', cursor: 'pointer', color: ButtonLike ? 'white' : 'black' }}>Лайк</button>
-        } else if (tip === "Dislike") { 
-            return <button onClick={Dislike} style={{ backgroundColor: ButtonDislike ? 'red' : 'gray', cursor: 'pointer', color: ButtonDislike ? 'white' : 'black' }}>Дизлайк</button>
+            setButtonDislike(true)  // Ставим дизлайк
+            setButtonLike(false) // И сразу убираем лайк
         }
     }
 
     function popup() {
-        //здесь прогонял через нейронку но не сильно просто чтобы понять как сделать эту часть с попапом ибо не особо понимал как тут сделать
-        if (ButtonLike === 1) {
+        if (buttonLike) {
             return (
                 <div style={{ position: 'fixed', bottom: '20px', right: '20px', backgroundColor: 'lightgreen', color: 'black', padding: '10px', border: '1px solid green' }}> 
                     Вы лайкнули: <strong>{movieName}</strong>
@@ -65,12 +54,33 @@ export default function App() {
         }}>
             <h2>{movieName}</h2>
             <p>{movieYear}</p>
-            <p>{CreatorName}</p>
+            <p>{creatorName}</p>
             <div>
-                <p>Нравится: {ButtonLike}</p>
-                <p>Не Нравится: {ButtonDislike}</p>
-                {rate("Like")}
-                {rate("Dislike")}
+                <p>Нравится: {likesCount}</p>
+                <p>Не Нравится: {dislikesCount}</p>
+                
+                <button 
+                    onClick={like} 
+                    style={{ 
+                        backgroundColor: buttonLike ? 'green' : 'gray', 
+                        cursor: 'pointer', 
+                        color: buttonLike ? 'white' : 'black',
+                        marginRight: '8px'
+                    }}
+                >
+                    Лайк
+                </button>
+                
+                <button 
+                    onClick={dislike} 
+                    style={{ 
+                        backgroundColor: buttonDislike ? 'red' : 'gray', 
+                        cursor: 'pointer', 
+                        color: buttonDislike ? 'white' : 'black' 
+                    }}
+                >
+                    Дизлайк
+                </button>
             </div>
             {popup()}
         </div>
