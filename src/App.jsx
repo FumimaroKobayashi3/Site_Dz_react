@@ -2,75 +2,118 @@ import { useState } from 'react'
 import './App.css'
 
 export default function App() {
-    const [buttonLike, setButtonLike] = useState(false)
-    const [buttonDislike, setButtonDislike] = useState(false)
-    const [initialLikes, setInitialLikes] = useState(movie.initialLikes)
-    const [initialDisLikes, setInitialDisLikes] = useState(movie.initialDislikes)
-    let moviesList = [
-        {
-            id: 1,
-            movieName : "Космическая одиссея 2001",
-            movieYear : 1968,
-            creatorName : "Стэнли Кубрик",
-            initialLikes: {InitialLikes},
-            initialDislikes: {InitialDisLikes}
-        },
-        {   id: 2,
-            movieName: "Теккен",
-            movieYear: 2009,
-            creatorName: "Дуайт Х. Литтл",
-            initialLikes: {InitialLikes},
-            initialDislikes: {InitialDisLikes}
 
-        },
-        {   id: 3,
-            movieName: "Перл-Харбор",
-            movieYear: 2001,
-            creatorName: "майкл Бэй",
-            initialLikes: {InitialLikes},
-            initialDislikes: {InitialDisLikes}
-        }
-        
-    ]
-const movieRend = moviesList.map((movie) => 
-    <div key={movie.id} style={{ display: 'flex', flexDirection: "column", width: 'fit-content', padding: '24px', border: '1px solid black', margin: '10px' }}>
-        <strong>{movie.movieName}</strong>
-        <h5>{movie.movieYear}</h5>
-        <p>{movie.creatorName}</p>
-        <p>Понравилось {movie.initialLikes}</p>
-        <p>Не понравилось {movie.initialDislikes}</p>
-        <button onClick={like} style={{backgroundColor: buttonLike ? 'green' : 'gray', cursor: 'pointer', color: buttonLike ? 'white' : 'black', marginRight: '8px'}}>
-            Лайк
-        </button>
-        <button onClick={dislike} style={{backgroundColor: buttonDislike ? 'red' : 'gray', cursor: 'pointer', color: buttonDislike ? 'white' : 'black', marginRight: '8px'}}>
-            Дизлайк
-        </button>
-    </div>
-)
-//сильно перелопатил функцию лайк дизлайк чтобы работало с переменными в списке
-function like() {
-        if (buttonLike) {
-            setButtonLike(false)
-            setInitialLikes -= 1
+
+    
+let moviesList = [
+    {
+        id: 1,
+        movieName : "Космическая одиссея 2001",
+        movieYear : 1968,
+        creatorName : "Стэнли Кубрик",
+        initialLikes: 15,    
+        initialDislikes: 2
+    },
+    {   
+        id: 2,
+        movieName: "Теккен",
+        movieYear: 2009,
+        creatorName: "Дуайт Х. Литтл",
+        initialLikes: 5,
+        initialDislikes: 10
+    },
+    {   
+        id: 3,
+        movieName: "Перл-Харбор",
+        movieYear: 2001,
+        creatorName: "Майкл Бэй",
+        initialLikes: 120,
+        initialDislikes: 15
+    },
+        {   
+        id: 4,
+        movieName: "Трансформеры",
+        movieYear: 2007,
+        creatorName: "Майкл Бэй",
+        initialLikes: 220,
+        initialDislikes: 25
+    }
+]
+
+const sortedMovies = [... moviesList].sort(function(a, b){
+    const sumA = a.initialLikes + a.initialDislikes
+    const sumB = b.initialLikes + b.initialDislikes
+    
+    return sumA - sumB
+})
+//маппинг здесь передает данные через (movie={movie})
+const movieRend = sortedMovies.map(function(movie) {
+    return <MovieItem key={movie.id} movie={movie} />
+})
+
+function MovieItem({ movie }) {
+const [rate, setRate] = useState({
+        buttonLike: false,
+        buttonDislike: false,
+        likesCount: movie.initialLikes,
+        dislikesCount: movie.initialDislikes
+    })
+
+    function like() {
+        if (rate.buttonLike) {
+           setRate({
+                ...rate,
+                buttonLike: false,
+                likesCount: rate.likesCount - 1
+            })
         } else {
-            setButtonLike(true)
-            setInitialLikes +=1
-            setButtonDislike(false) 
-            setInitialDisLikes -= 1
+            setRate({
+                ...rate,
+                buttonLike: true,
+                likesCount: rate.likesCount + 1,
+                buttonDislike: false, // сбрасываем дизлайк
+                dislikesCount: rate.buttonDislike ? rate.dislikesCount - 1 : rate.dislikesCount
+            })
         }
     }
 
     function dislike() {
-        if (buttonDislike) {
-            setButtonDislike(false) 
-            setInitialDisLikes -=1
+       if (rate.buttonDislike) {
+            setRate({
+                ...rate,
+                buttonDislike: false,
+                dislikesCount: rate.dislikesCount - 1
+            })
         } else {
-            setButtonDislike(true)
-            movie.initiaDislLikes +=1  
-            setButtonLike(false)
-            setInitialLikes +=1
+            setRate({
+                ...rate,
+                buttonDislike: true,
+                dislikesCount: rate.dislikesCount + 1,
+                buttonLike: false, // сбрасываем лайк
+                likesCount: rate.buttonLike ? rate.likesCount - 1 : rate.likesCount
+            })
         }
     }
+
+return (
+        <div style={{ display: 'flex', flexDirection: "column", width: 'fit-content', padding: '24px', border: '1px solid black', margin: '10px' }}>
+            <strong>{movie.movieName}</strong>
+            <h5>{movie.movieYear}</h5>
+            <p>{movie.creatorName}</p>
+            <p>Понравилось {rate.likesCount}</p>
+            <p>Не понравилось {rate.dislikesCount}</p>
+            <div>
+                <button onClick={like} style={{backgroundColor: rate.buttonLike ? 'green' : 'gray', cursor: 'pointer', color: rate.buttonLike ? 'white' : 'black', marginRight: '8px'}}>
+                    Лайк
+                </button>
+                <button onClick={dislike} style={{backgroundColor: rate.buttonDislike ? 'red' : 'gray', cursor: 'pointer', color: rate.buttonDislike ? 'white' : 'black', marginRight: '8px'}}>
+                    Дизлайк
+                </button>
+            </div>
+        </div>
+    )
+}
+    
 
 
     return (
