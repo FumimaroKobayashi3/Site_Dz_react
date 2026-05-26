@@ -16,7 +16,7 @@ function handleLikes() {
         dislikes > props.dislikes ? props.handleDislike(props.title, false) : null
     }
 
-    //тоже самое но с лайком
+    //тоже самое но с дизлайком
         function handleDisLikes() {
                 const isDisAdding = dislikes === props.dislikes ? true : false
                 SetDislikes(isDisAdding === true ? dislikes + 1 : dislikes - 1)
