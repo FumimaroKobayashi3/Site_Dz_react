@@ -35,13 +35,13 @@ function handleDisLikes() {
             <h4>{props.date}</h4>
             <h4>{props.genre}</h4>
             <h3>{props.creatorName}</h3>
-            <p>Понравилось : {likes}</p>
-            <p>НЕ Понравилось : {dislikes}</p>
+            <p>Понравилось : {props.likes + Number(isLiked)}</p>
+            <p>НЕ Понравилось : {props.dislikes + Number(isDisliked)}</p>
             <button 
                 onClick={handleLikes}
                 style={{
-                    backgroundColor: likes > (props.likes) ? 'green' : 'gray',
-                    color: likes > (props.likes) ? 'white' : 'black'
+                    backgroundColor: isLiked ? 'green' : 'gray',
+                    color: isLiked ? 'white' : 'black'
                 }}
             >
                 Лайкнуть
@@ -49,8 +49,8 @@ function handleDisLikes() {
             <button 
                 onClick={handleDisLikes}
                 style={{
-                    backgroundColor: dislikes > (props.dislikes) ? 'red' : 'gray',
-                    color: dislikes > (props.dislikes) ? 'white' : 'black'
+                    backgroundColor: isDisliked ? 'red' : 'gray',
+                    color: isDisliked ? 'white' : 'black'
                 }}
             >
                 Дизлайкнуть
