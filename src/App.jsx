@@ -18,61 +18,34 @@ function handleToggleLike(title, isAdding) {
             return name !== title
         })))
     }
-
+    //обновил функцию и исправил мап
+    
+    const filmsData = [
+        { title: "Космическая одиссея 2001", date: "1968", genre: "Фантастика", creatorName: "Стэнли Кубрик", likes: 17, dislikes: 7 },
+        { title: "Трансформеры", date: "2001", genre: "Фантастика", creatorName: "Майкл Бэй", likes: 162, dislikes: 176 },
+        { title: "Теккен", date: "2009", genre: "Боевик", creatorName: "Дуайт Х. Литтл", likes: 173, dislikes: 186 },
+        { title: "Пёрл - Харбор", date: "2009", genre: "Документалистика", creatorName: "Майкл Бэй", likes: 173, dislikes: 186 },
+        { title: "На западном фронте без перемен", date: "2022", genre: "По мотивам...", creatorName: "Эдвард Бергер", likes: 370, dislikes: 200 }
+    ]
     
     return(
         
        <div>
-        <FilmCard title="Космическая одиссея 2001" 
-        date = "1968" 
-        genre="Фантастика"
-        creatorName = "Стэнли Кубрик"
-        likes={17}
-        dislikes={7}
-        handleLike={handleToggleLike}     
-        handleDislike={handleToggleDisLike}
-        />
-        
-        <FilmCard title="Трансформеры" 
-        date = "2001" 
-        creatorName = "Майкл Бэй"
-        genre="Фантастика"
-        likes={162}
-        dislikes={176}
-        handleLike={handleToggleLike}     
-        handleDislike={handleToggleDisLike}
-        />
-
-        <FilmCard title="Теккен" 
-        date = "2009" 
-        creatorName = "Дуайт Х. Литтл"
-        genre="Боевик"
-        likes={173}
-        dislikes={186}
-        handleLike={handleToggleLike}         
-        handleDislike={handleToggleDisLike}
-        />
-
-        <FilmCard title="Пёрл - Харбор" 
-        date = "2009"
-        genre="Документалистика" 
-        creatorName = "Майкл Бэй"
-        likes={173}
-        dislikes={186}
-        handleLike={handleToggleLike}     
-        handleDislike={handleToggleDisLike}
-        />
-
-        <FilmCard
-        title="На западном фронте без перемен"
-        date="2022"
-        genre="По мотивам..."
-        creatorName="Эдвард Бергер"
-        likes={370}
-        dislikes={200}
-        handleLike={handleToggleLike}     
-        handleDislike={handleToggleDisLike}
-        />
+        {filmsData.map(function(film) {
+            return (
+                <FilmCard 
+                    key={film.title}
+                    title={film.title} 
+                    date={film.date} 
+                    genre={film.genre}
+                    creatorName={film.creatorName}
+                    likes={film.likes}
+                    dislikes={film.dislikes}
+                    handleLike={handleToggleLike}     
+                    handleDislike={handleToggleDisLike}
+                />
+            )
+        })}
         <div style={{ 
                 position: 'fixed', 
                 bottom: '20px', 
