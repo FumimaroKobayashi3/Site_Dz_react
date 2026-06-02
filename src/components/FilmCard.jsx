@@ -1,30 +1,33 @@
 import React, { useState } from 'react'
 
 export default function FilmCard  (props){
-    const [likes, SetLikes] = useState(props.likes)
-    const [dislikes, SetDislikes] = useState(props.dislikes)
+    const [isLiked, setIsLiked] = useState(false)
+    const [isDisliked, setIsDisliked] = useState(false)
     
     //здесь обновлена функцияя лайк-дизлайк
 function handleLikes() {
-        // Проверяем, равны ли текущие лайки начальным. Если да - мы добавляем лайк.
-        const isAdding = likes === props.likes ? true : false
-        SetLikes(isAdding === true ? likes + 1 : likes - 1)
-        SetDislikes(props.dislikes) // Сбрасываем дизлайк, если он был
-        props.handleLike(props.title, isAdding)
-        
-        // Если стоял дизлайк, убираем его
-        dislikes > props.dislikes ? props.handleDislike(props.title, false) : null
+    setIsLiked(!isLiked) 
+    props.handleLike(props.title, !isLiked)
+    
+    // Если мы ставим лайк, а до этого стоял дизлайк — сбрасываем дизлайк
+    if (!isLiked === true && isDisliked === true) {
+        setIsDisliked(false)
+        props.handleDislike(props.title, false)
     }
+}
+//тоже самое но с дизлайком
+function handleDisLikes() {
+    setIsDisliked(!isDisliked)
+    props.handleDislike(props.title, !isDisliked)
 
-    //тоже самое но с дизлайком
-        function handleDisLikes() {
-                const isDisAdding = dislikes === props.dislikes ? true : false
-                SetDislikes(isDisAdding === true ? dislikes + 1 : dislikes - 1)
-                SetLikes(props.likes) // Сбрасываем лайк, если он был
-                props.handleDislike(props.title, isDisAdding)
+    // Если мы ставим дизлайк, а до этого стоял лайк — сбрасываем лайк
+    if (!isDisliked === true && isLiked === true) {
+        setIsLiked(false)
+        props.handleLike(props.title, false)
+    }
+}
 
-                likes > props.likes ? props.handleLike(props.title, false) : null
-            }
+    
 
     return(
         <div style={{ display: 'flex', flexDirection: "column", padding: '24px', border: '1px solid black', margin: '10px' }}>
